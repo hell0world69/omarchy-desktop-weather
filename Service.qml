@@ -295,6 +295,9 @@ Item {
       required property var modelData
       screen: modelData
 
+      // The card hides and shows with the bar (`omarchy toggle bar`).
+      visible: !(root.shell && root.shell.bar && root.shell.bar.barHidden === true)
+
       function clamp(v, lo, hi) { return Math.max(lo, Math.min(v, Math.max(lo, hi))) }
 
       // Height of the bar on this screen when it sits visible along the top,
