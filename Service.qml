@@ -11,7 +11,8 @@ import qs.Commons as Commons
 // Location is detected from the public IP address (ipinfo.io) on every
 // refresh, so it follows the machine around. A location picked in the bar's
 // weather popup (weather.json, owned by omarchy-weather-location) overrides
-// detection. If detection fails before anything is known, Manila is used.
+// detection, even when a lookup started before that file was read finishes
+// later. If detection fails before anything is known, Surrey, BC is used.
 // Temperatures are always Celsius. Left click refreshes; drag to move.
 //
 // Each screen gets a transparent full-screen surface that takes input only
@@ -25,9 +26,9 @@ Item {
   property var shell: null
   property var manifest: null
 
-  readonly property real fallbackLatitude: 14.6042
-  readonly property real fallbackLongitude: 120.9822
-  readonly property string fallbackName: "Manila"
+  readonly property real fallbackLatitude: 49.10635
+  readonly property real fallbackLongitude: -122.82509
+  readonly property string fallbackName: "Surrey"
   readonly property int refreshMinutes: 15
 
   property real latitude: fallbackLatitude
@@ -158,6 +159,9 @@ Item {
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {
+        // A picked location wins over the IP lookup. At startup the lookup can
+        // start before weather.json is read and finish after it.
+        if (root.manualLocation) return
         try {
           var data = JSON.parse(String(text || ""))
           var parts = String(data.loc || "").split(",")

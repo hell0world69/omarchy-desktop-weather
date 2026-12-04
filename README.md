@@ -30,7 +30,7 @@ The location is detected from your public IP address through
 [ipinfo.io](https://ipinfo.io/) on every refresh, so it follows you when you
 travel. To use a fixed location instead, pick one in the bar's weather widget
 popup; the card uses that and skips IP lookup. If detection fails before any
-location is known, it falls back to Manila.
+location is known, it falls back to Surrey, BC.
 
 The dragged position is stored in
 `$XDG_STATE_HOME/omarchy/desktop-weather.json`.
