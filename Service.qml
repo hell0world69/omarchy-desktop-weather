@@ -225,6 +225,19 @@ Item {
     onTriggered: root.refresh()
   }
 
+  // At boot the shell starts before the network is up, so the first lookups
+  // fail. Until there is a reading (and, without a picked location, a
+  // detected one), try again every 10 seconds instead of waiting for the
+  // 15-minute refresh. Gives up after 5 minutes (the 15-minute timer carries on).
+  property int startupRetries: 0
+  Timer {
+    interval: 10000
+    running: root.startupRetries < 30
+      && (!root.hasData || (!root.manualLocation && !root.locationKnown))
+    repeat: true
+    onTriggered: { root.startupRetries++; root.refresh() }
+  }
+
   Timer {
     interval: 1000
     running: true
